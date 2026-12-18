@@ -1,0 +1,13 @@
+# Build directory
+build/
+
+# Compilator artifact`s
+# GCC
+*.o
+*.d
+*.s
+*.exe
+
+# Editors / IDEs
+
+# Operating Systems
