@@ -18,6 +18,8 @@
  * along with ancc. If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include "status.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -27,39 +29,39 @@ static void print_usage(void) {
     printf("Usage: ancc [options] file...\n");
 }
 
-static int parse_args(int argc, char *argv[]) {
+static enum ancc_status parse_args(int argc, char *argv[]) {
     int i;
 
     if (argc < 2) {
         print_usage();
-        return 1;
+        return ANCC_ERROR;
     }
 
     for (i = 1; i < argc; ++i) {
-        if ((strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0)) {
+        if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
             print_usage();
             printf("\nOptions:\n");
             printf("  -V, --version    Print version information and exit\n");
             printf("  -h, --help       Print this help message and exit\n");
-            return 2;
+            return ANCC_EXIT_OK;
         }
 
-        if ((strcmp(argv[i], "--version") == 0 || strcmp(argv[i], "-V") == 0)) {
+        if (strcmp(argv[i], "-V") == 0 || strcmp(argv[i], "--version") == 0) {
             printf("ancc version %s (ANCC)\n", ANCC_VERSION_STRING);
-            return 2;
+            return ANCC_EXIT_OK;
         }
     }
 
-    return 0;
+    return ANCC_OK;
 }
 
 int main(int argc, char *argv[]) {
-    int result = parse_args(argc, argv);
-    if (result == 1) {
+    enum ancc_status result = parse_args(argc, argv);
+    if (result == ANCC_ERROR) {
         return 1;
     }
 
-    if (result == 2) {
+    if (result == ANCC_EXIT_OK) {
         return 0;
     }
 
