@@ -18,52 +18,10 @@
  * along with ancc. If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include "status.h"
-
-#include <stdio.h>
-#include <string.h>
-
-#define ANCC_VERSION_STRING "0.1.0-alpha"
-
-static void print_usage(void) {
-    printf("Usage: ancc [options] file...\n");
-}
-
-static enum ancc_status parse_args(int argc, char *argv[]) {
-    int i;
-
-    if (argc < 2) {
-        print_usage();
-        return ANCC_ERROR;
-    }
-
-    for (i = 1; i < argc; ++i) {
-        if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
-            print_usage();
-            printf("\nOptions:\n");
-            printf("  -V, --version    Print version information and exit\n");
-            printf("  -h, --help       Print this help message and exit\n");
-            return ANCC_EXIT_OK;
-        }
-
-        if (strcmp(argv[i], "-V") == 0 || strcmp(argv[i], "--version") == 0) {
-            printf("ancc version %s (ANCC)\n", ANCC_VERSION_STRING);
-            return ANCC_EXIT_OK;
-        }
-    }
-
-    return ANCC_OK;
-}
+#include "cli.h"
 
 int main(int argc, char *argv[]) {
-    enum ancc_status result = parse_args(argc, argv);
-    if (result == ANCC_ERROR) {
-        return 1;
-    }
-
-    if (result == ANCC_EXIT_OK) {
-        return 0;
-    }
+    ancc_cli_parse_args(argc, argv);
 
     return 0;
 }
