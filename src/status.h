@@ -21,6 +21,6 @@
 #ifndef ANCC_STATUS_H
 #define ANCC_STATUS_H
 
-enum ancc_status { ANCC_OK = 0, ANCC_ERROR = 1, ANCC_EXIT_OK = 2 };
+enum ancc_status { ANCC_SUCCESS = 0, ANCC_FAILURE = 1 };
 
 #endif /* ANCC_STATUS_H */
